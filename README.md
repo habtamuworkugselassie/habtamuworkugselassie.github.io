@@ -1,5 +1,29 @@
-Professional Summary
+# habtamuworkugselassie.github.io
 
+Personal portfolio of **Habtamu Worku Gebreselassie** — Lead Software Engineer (backend architecture & fintech).
 
-A highly accomplished and results-driven Senior Software Engineer with over a decade of hands-on experience in designing, developing, and deploying robust, high-availability systems. Specializes in sophisticated backend architecture, full-stack development, and complex fintech integrations for global markets. An expert in Java (Spring Boot) and event-driven, microservices-based architectures, with a proven track record of building secure, scalable, and high-performance financial platforms. Demonstrates exceptional ability in leading development projects, mentoring engineering teams, and delivering innovative, end-to-end solutions for the financial services, telecommunications, and enterprise sectors.
+Live at <https://habtamuworkugselassie.github.io/>
 
+## Structure
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole site: markup, styles, and vanilla JS in one file (no build step) |
+| `profile-portrait.jpg` | Hero portrait (cropped from `profile.jpg`) |
+| `favicon.png` | Browser tab icon |
+| `Habtamu-Worku-CV.pdf` | CV linked from the hero, the CV section, and the command palette |
+
+## Features
+
+- Dark charcoal / sand / electric-blue theme with a floating pill navigation bar
+- Typed-role hero, career-highlight tiles, and a tech marquee
+- "IDE" profile card with tabs and a small interactive terminal
+- Experience timeline, project cards, education and certifications
+- Command palette (`Ctrl`/`⌘` + `K`), scroll progress bar, and active-section highlighting
+- Responsive down to small phones; respects `prefers-reduced-motion`
+
+## Editing
+
+Open `index.html` and edit the relevant `<section>`. To preview locally, open the file in a browser or run `python3 -m http.server`.
+
+Pushing to `main` deploys via GitHub Pages.

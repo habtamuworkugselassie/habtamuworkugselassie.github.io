@@ -11,6 +11,7 @@ Live at <https://habtamuworkugselassie.github.io/>
 | `index.html` | The whole site: markup, styles, and vanilla JS in one file (no build step) |
 | `profile-portrait.jpg` | Hero portrait (cropped from `profile.jpg`) |
 | `favicon.png` | Browser tab icon |
+| `assets/fontawesome/` | Self-hosted Font Awesome Free 6.5.1 icons (solid and brands) |
 | `Habtamu-Worku-CV.pdf` | CV linked from the hero, the CV section, and the command palette |
 
 ## Features

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Habtamu Worku | Lead Software Engineer</title>
+  <title>Habtamu Worku Gebreselassie | Lead Software Engineer</title>
   <meta name="description" content="Habtamu Worku Gebreselassie — Lead Software Engineer specializing in backend architecture and fintech. Java/Spring Boot microservices, event-driven systems, and payments infrastructure serving millions of users." />
   <meta name="author" content="Habtamu Worku Gebreselassie" />
   <meta name="theme-color" content="#141414" />
-  <meta property="og:title" content="Habtamu Worku | Lead Software Engineer" />
+  <meta property="og:title" content="Habtamu Worku Gebreselassie | Lead Software Engineer" />
   <meta property="og:description" content="Backend architecture & fintech — Java/Spring Boot microservices, Kafka, and payments infrastructure serving millions of users." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://habtamuworkugselassie.github.io/" />
@@ -170,9 +170,9 @@
     .pill.blue { color: var(--primary-hover); }
     .hello { font-family: var(--font-mono); color: var(--primary); font-size: 1.05rem; margin-bottom: 6px; }
     .hero h1 {
-      font-size: clamp(2.7rem, 7.4vw, 5.6rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1.02; color: var(--text);
+      font-size: clamp(2.3rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -0.055em; line-height: 1.04; color: var(--text);
     }
-    .hero h1 .grad { background: linear-gradient(120deg, var(--primary-hover) 10%, #a9c2ff 60%, var(--sand-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero h1 .grad { display: block; padding-bottom: 0.08em; background: linear-gradient(120deg, var(--primary-hover) 10%, #a9c2ff 60%, var(--sand-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .spec { font-family: var(--font-mono); color: var(--muted-2); font-size: clamp(0.95rem, 1.6vw, 1.25rem); margin-top: 26px; }
     .typed-line { font-size: clamp(1.4rem, 3vw, 2.15rem); font-weight: 700; letter-spacing: -0.03em; min-height: 1.5em; margin-top: 4px;
       background: linear-gradient(90deg, var(--primary), var(--sand-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -420,11 +420,13 @@
     .js .reveal.in { opacity: 1; transform: none; }
 
     /* ---------- Responsive ---------- */
+    @media (max-width: 1360px) { .brand-tag { display: none; } }
     @media (max-width: 1180px) {
-      .brand-tag, .kbd-btn { display: none; }
+      .kbd-btn { display: none; }
       .nav-links a { padding: 8px 10px; }
     }
-    @media (max-width: 1020px) {
+    /* the full name needs the room, so the links collapse into the menu below 1240px */
+    @media (max-width: 1240px) {
       .nav-toggle { display: grid; place-items: center; }
       .nav-links {
         position: absolute; top: calc(100% - 4px); left: clamp(12px, 3vw, 32px); right: clamp(12px, 3vw, 32px);
@@ -434,6 +436,9 @@
       }
       .nav-links.open { display: flex; }
       .nav-links a { padding: 12px 16px; font-size: 0.95rem; }
+    }
+    @media (max-width: 1240px) { .chip-a { right: -5%; } .chip-b { left: -8%; } .chip-c { right: -5%; } }
+    @media (max-width: 1020px) {
       .hero-grid, .about-grid, .cred-grid { grid-template-columns: minmax(0, 1fr); }
       .photo-stage { max-width: 340px; margin-top: 20px; }
       .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -452,7 +457,7 @@
       .ide-body { font-size: 0.72rem; padding: 16px; min-height: 340px; }
       .foot { flex-direction: column; text-align: center; }
     }
-    @media (max-width: 400px) { .brand-name { display: none; } }
+    @media (max-width: 520px) { .brand-name { display: none; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -491,9 +496,9 @@
 
 <header class="site">
   <div class="nav">
-    <a class="brand" href="#top-anchor" aria-label="Habtamu Worku — home">
+    <a class="brand" href="#top-anchor" aria-label="Habtamu Worku Gebreselassie — home">
       <span class="brand-mark" aria-hidden="true">HW</span>
-      <span class="brand-name">Habtamu Worku</span>
+      <span class="brand-name">Habtamu Worku Gebreselassie</span>
       <span class="brand-tag"><span class="dot pulse"></span>LEAD_ENG</span>
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
@@ -527,7 +532,7 @@
             <span class="pill blue">Top Rated on Upwork</span>
           </div>
           <p class="hello">👋 Hi, I'm</p>
-          <h1 id="hero-heading">Habtamu <span class="grad">Worku</span></h1>
+          <h1 id="hero-heading">Habtamu Worku <span class="grad">Gebreselassie</span></h1>
           <p class="spec">engineer.specialization =</p>
           <p class="typed-line"><span id="typed">Backend Architecture &amp; Fintech</span><span class="caret" aria-hidden="true"></span></p>
           <p class="lede">I design, build, and operate <strong>secure, high-throughput backend systems</strong> — Java/Spring Boot microservices, event-driven architecture, and payments infrastructure serving millions of users across African and European markets.</p>

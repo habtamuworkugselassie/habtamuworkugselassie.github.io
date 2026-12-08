@@ -15,7 +15,8 @@ Live at <https://habtamuworkugselassie.github.io/>
 
 ## Features
 
-- Dark charcoal / sand / electric-blue theme with a floating pill navigation bar
+- Light theme by default with a dark charcoal / sand / electric-blue alternative (toggle in the nav bar; the choice is remembered)
+- Floating pill navigation bar
 - Typed-role hero, career-highlight tiles, and a tech marquee
 - "IDE" profile card with tabs and a small interactive terminal
 - Experience timeline, project cards, education and certifications

@@ -412,6 +412,8 @@
     /* Projects */
     .proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .proj { padding: 32px; display: flex; flex-direction: column; }
+    /* the featured card is child 1, so an even child count means the last card would sit alone in its row */
+    .proj:last-child:nth-child(even) { grid-column: 1 / -1; }
     .proj.featured { grid-column: 1 / -1; border-color: var(--primary-border); background: linear-gradient(135deg, var(--primary-dim), var(--card-bg) 55%); }
     .proj-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .proj-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--primary); text-transform: uppercase; }
@@ -1055,6 +1057,16 @@
         </article>
 
         <article class="card proj">
+          <div class="proj-top"><span class="proj-kicker">Enterprise · Amare Software</span><span class="proj-status">Public Repo</span></div>
+          <h3>Central Printing Press ERP</h3>
+          <p>A cost-estimation, print-order, and stock-management system for the Central Printing Press. Per-product estimation builders price jobs from business cards and calendars to multi-page books, with wastage and margin rules, proforma and order PDFs, Excel exports, and store requisition and inventory workflows.</p>
+          <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Thymeleaf</span><span class="tag">Spring Security</span><span class="tag">MySQL</span><span class="tag">Flyway</span><span class="tag">WebSocket</span></div>
+          <div class="proj-actions">
+            <a class="btn btn-outline" href="https://github.com/habtamuworkugselassie/am-central" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>View Repository</a>
+          </div>
+        </article>
+
+        <article class="card proj">
           <div class="proj-top"><span class="proj-kicker">Data · Inpart</span><span class="proj-status">ETL</span></div>
           <h3>ETL Pipeline Platform</h3>
           <p>An extract-transform-load tool with a Spring Boot backend and Vue.js interface for defining, running, and monitoring configurable data pipelines from source systems to target data stores.</p>
@@ -1371,6 +1383,7 @@
       row('Kafka Activity Pipeline', 'high-volume activity feeds off the transaction path — Paga');
       row('Core Banking Integrations', 'ZamZam, Wegagen, Cooperative Bank of Oromia — Kifiya');
       row('GPS Fleet Tracking    ', '2,000+ motorbikes in real time — Netty, Jetty');
+      row('Central Printing ERP  ', 'estimation, orders & stock — Spring Boot, Thymeleaf · github.com/habtamuworkugselassie/am-central');
       row('ETL Pipeline Platform ', 'Spring Boot + Vue.js — Inpart');
       row('Solar Compliance Docs ', 'regulatory document generation — Projetsolaire');
       print('Details: goto projects', 'tk-c');

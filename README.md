@@ -1,6 +1,6 @@
 # habtamuworkugselassie.github.io
 
-Personal portfolio of **Habtamu Worku Gebreselassie** — Lead Software Engineer (backend architecture & fintech).
+Personal portfolio of **Habtamu Worku Gebreselassie** — Lead Software Engineer (software architecture & fintech).
 
 Live at <https://habtamuworkugselassie.github.io/>
 

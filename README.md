@@ -19,6 +19,7 @@ Live at <https://habtamuworkugselassie.github.io/>
 - Floating pill navigation bar
 - Typed-role hero, career-highlight tiles, and a tech marquee
 - "IDE" profile card with tabs and a small interactive terminal
+- Architecture playground: an animated, clickable simulation of an event-driven payments platform
 - Experience timeline, project cards, education and certifications
 - Command palette (`Ctrl`/`⌘` + `K`), scroll progress bar, and active-section highlighting
 - Responsive down to small phones; respects `prefers-reduced-motion`

@@ -159,7 +159,7 @@
     }
     .nav {
       pointer-events: auto;
-      max-width: 1400px; margin: 0 auto;
+      max-width: 1480px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
       padding: 8px 8px 8px 16px;
       background: var(--nav-bg);
@@ -372,6 +372,58 @@
     .svc.hl { border-color: var(--primary-border); background: linear-gradient(135deg, var(--primary-dim), var(--glow-b)); }
     .svc.hl a { display: inline-block; margin-top: 16px; font-weight: 700; }
 
+
+    /* Architecture playground */
+    .arch { padding: clamp(18px, 3vw, 34px); }
+    .arch:hover { background: var(--card-bg); }
+    .arch-top { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: center; }
+    .arch-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .arch-actions .btn i { font-size: 0.8rem; }
+    .btn-burst { background: transparent; color: var(--primary-hover); border-color: var(--primary-border); }
+    .btn-burst:hover { color: var(--primary-hover); background: var(--primary-dim); }
+    .arch-stats { display: flex; gap: clamp(16px, 3vw, 34px); }
+    .arch-stat { text-align: right; }
+    .arch-stat b { display: block; font-family: var(--font-mono); font-size: 1.3rem; font-weight: 600; color: var(--stat); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .arch-stat span { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .arch-stage { position: relative; margin-top: 30px; }
+    .arch-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .arch-wires path { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+    .arch-wires circle { filter: drop-shadow(0 0 5px currentColor); }
+    .arch-grid { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr 0.7fr 1fr; gap: clamp(30px, 5.5vw, 84px); align-items: center; }
+    .arch-col { display: flex; flex-direction: column; gap: 14px; justify-content: center; min-width: 0; }
+    .arch-label { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); text-align: center; }
+    .node {
+      position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%;
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text);
+      font: inherit; font-size: 0.84rem; font-weight: 600; text-align: left; line-height: 1.3; cursor: pointer;
+      transition: border-color .2s, box-shadow .2s, transform .2s, background-color .2s;
+    }
+    .node i { color: var(--primary-hover); width: 18px; text-align: center; flex: none; }
+    .node:hover { border-color: var(--border-hover); }
+    .node.sel { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-dim); }
+    .node.hit { border-color: var(--primary); box-shadow: 0 0 0 5px var(--primary-dim), 0 0 22px var(--primary-glow); transform: scale(1.04); }
+    .node.bus { flex-direction: column; justify-content: center; text-align: center; min-height: 230px; border-color: var(--primary-border); background: linear-gradient(180deg, var(--primary-dim), var(--bg-surface)); }
+    .node.bus i { font-size: 1.2rem; width: auto; }
+    .arch-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 30px; }
+    .arch-info { padding: 20px 22px; border-radius: var(--radius); border: 1px solid var(--primary-border); background: var(--tint); min-height: 168px; }
+    .arch-info h3 { font-size: 1.02rem; margin: 8px 0 8px; }
+    .arch-info p { color: var(--text-soft); font-size: 0.93rem; font-weight: 300; }
+    .arch-log .ide-body { min-height: 0; height: 132px; overflow: hidden; padding: 12px 16px; font-size: 0.72rem; line-height: 1.7; display: flex; flex-direction: column; justify-content: flex-end; }
+    .arch-log .ide-body div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .arch-log .ide-bar { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
+    .arch-note { margin-top: 16px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted-2); }
+    @media (max-width: 860px) {
+      .arch-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+      .arch-col { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+      .arch-label { flex: 0 0 100%; }
+      .node { flex: 1 1 0; flex-direction: column; gap: 6px; padding: 10px 4px; font-size: 0.68rem; text-align: center; }
+      .node.bus { min-height: 0; flex-direction: row; justify-content: center; gap: 10px; padding: 14px; font-size: 0.8rem; }
+      .arch-bottom { grid-template-columns: minmax(0, 1fr); }
+      .arch-stats { width: 100%; justify-content: space-between; }
+      .arch-stat { text-align: left; }
+      .arch-actions .btn { flex: 1 1 40%; }
+    }
+
     /* Stack */
     .stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .stack-card { padding: 28px; }
@@ -488,14 +540,14 @@
     .js .reveal.in { opacity: 1; transform: none; }
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 1500px) { .brand-tag { display: none; } }
-    @media (max-width: 1340px) { .kbd-btn { display: none; } }
+    @media (max-width: 1700px) { .brand-tag { display: none; } }
+    @media (max-width: 1480px) { .kbd-btn { display: none; } }
     @media (max-width: 1180px) {
       .kbd-btn { display: none; }
       .nav-links a { padding: 8px 10px; }
     }
-    /* the full name needs the room, so the links collapse into the menu below 1300px */
-    @media (max-width: 1300px) {
+    /* the full name needs the room, so the links collapse into the menu below 1380px */
+    @media (max-width: 1380px) {
       .nav-toggle { display: grid; place-items: center; }
       .nav-links {
         position: absolute; top: calc(100% - 4px); left: clamp(12px, 3vw, 32px); right: clamp(12px, 3vw, 32px);
@@ -581,6 +633,7 @@
     <nav class="nav-links" id="nav-links" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
+      <a href="#playground">Playground</a>
       <a href="#stack">Stack</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
@@ -783,11 +836,82 @@
     </div>
   </section>
 
+  <!-- ================= ARCHITECTURE PLAYGROUND ================= -->
+  <section class="section reveal" id="playground" aria-labelledby="playground-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker-bar"><span class="kicker">// 03. system_design.live</span><span class="kicker-meta">[mode: simulation]</span></div>
+        <div class="eyebrow">Interactive</div>
+        <h2 class="section-title" id="playground-heading">Architecture Playground</h2>
+        <p class="section-lead">The kind of event-driven platform I design, running in your browser. Send a request and watch it travel — through the gateway and identity check, into a service, onto Kafka, and out to every consumer.</p>
+      </div>
+
+      <div class="card arch" id="arch">
+        <div class="arch-top">
+          <div class="arch-actions">
+            <button class="btn btn-blue btn-sm" type="button" data-flow="payment"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Send payment</button>
+            <button class="btn btn-outline btn-sm" type="button" data-flow="loan"><i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>Loan request</button>
+            <button class="btn btn-outline btn-sm" type="button" data-flow="kyc"><i class="fa-solid fa-id-card" aria-hidden="true"></i>Onboard user</button>
+            <button class="btn btn-burst btn-sm" type="button" id="arch-burst"><i class="fa-solid fa-bolt" aria-hidden="true"></i>Load test ×25</button>
+            <button class="btn btn-outline btn-sm" type="button" id="arch-auto" aria-pressed="true"><i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pause traffic</span></button>
+          </div>
+          <div class="arch-stats" aria-live="off">
+            <div class="arch-stat"><b id="st-req">0</b><span>Requests</span></div>
+            <div class="arch-stat"><b id="st-evt">0</b><span>Events published</span></div>
+            <div class="arch-stat"><b id="st-lat">–</b><span>Avg latency</span></div>
+          </div>
+        </div>
+
+        <div class="arch-stage" id="arch-stage">
+          <svg class="arch-wires" id="arch-wires" aria-hidden="true"></svg>
+          <div class="arch-grid">
+            <div class="arch-col"><span class="arch-label">Clients</span>
+              <button class="node" type="button" data-node="mobile"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>Mobile app</button>
+              <button class="node" type="button" data-node="web"><i class="fa-solid fa-display" aria-hidden="true"></i>Web app</button>
+              <button class="node" type="button" data-node="partner"><i class="fa-solid fa-building-columns" aria-hidden="true"></i>Partner bank</button>
+            </div>
+            <div class="arch-col"><span class="arch-label">Edge</span>
+              <button class="node" type="button" data-node="gateway"><i class="fa-solid fa-door-open" aria-hidden="true"></i>API Gateway</button>
+              <button class="node" type="button" data-node="keycloak"><i class="fa-solid fa-key" aria-hidden="true"></i>Keycloak</button>
+            </div>
+            <div class="arch-col"><span class="arch-label">Services</span>
+              <button class="node" type="button" data-node="payments"><i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i>Payments</button>
+              <button class="node" type="button" data-node="lending"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>Lending</button>
+              <button class="node" type="button" data-node="kyc"><i class="fa-solid fa-user-check" aria-hidden="true"></i>KYC</button>
+            </div>
+            <div class="arch-col"><span class="arch-label">Event bus</span>
+              <button class="node bus" type="button" data-node="kafka"><i class="fa-solid fa-shuffle" aria-hidden="true"></i>Kafka</button>
+            </div>
+            <div class="arch-col"><span class="arch-label">Consumers</span>
+              <button class="node" type="button" data-node="postgres"><i class="fa-solid fa-database" aria-hidden="true"></i>PostgreSQL</button>
+              <button class="node" type="button" data-node="redis"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i>Redis</button>
+              <button class="node" type="button" data-node="notify"><i class="fa-solid fa-bell" aria-hidden="true"></i>Notify</button>
+              <button class="node" type="button" data-node="analytics"><i class="fa-solid fa-chart-line" aria-hidden="true"></i>Analytics</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="arch-bottom">
+          <div class="arch-info" id="arch-info" aria-live="polite">
+            <span class="kicker" id="arch-info-k">// component</span>
+            <h3 id="arch-info-t">Click any component</h3>
+            <p id="arch-info-d">Each box is a piece of the stack I work with. Select one to see where I've used it in production.</p>
+          </div>
+          <div class="ide arch-log">
+            <div class="ide-bar"><div class="ide-dots" aria-hidden="true"><i></i><i></i><i></i></div><span>events.log</span></div>
+            <div class="ide-body" id="arch-log" role="log" aria-live="off" aria-label="Simulated event log"><div class="tk-c">Waiting for traffic…</div></div>
+          </div>
+        </div>
+        <p class="arch-note">// illustrative simulation — latencies and counts are generated in your browser, not live production data</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= STACK ================= -->
   <section class="section reveal" id="stack" aria-labelledby="stack-heading">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker-bar"><span class="kicker">// 03. system_stack &amp; tooling</span><span class="kicker-meta">[env: production]</span></div>
+        <div class="kicker-bar"><span class="kicker">// 04. system_stack &amp; tooling</span><span class="kicker-meta">[env: production]</span></div>
         <div class="eyebrow">Tech stack</div>
         <h2 class="section-title" id="stack-heading">Technologies &amp; Tools I Use</h2>
         <p class="section-lead">A stack chosen for reliability under load — and proven in production across payments, lending, and real-time tracking.</p>
@@ -825,7 +949,7 @@
   <section class="section reveal" id="experience" aria-labelledby="experience-heading">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker-bar"><span class="kicker">// 04. career_timeline.log</span><span class="kicker-meta">[branch: main]</span></div>
+        <div class="kicker-bar"><span class="kicker">// 05. career_timeline.log</span><span class="kicker-meta">[branch: main]</span></div>
         <div class="eyebrow">Career journey</div>
         <h2 class="section-title" id="experience-heading">Work Experience</h2>
         <p class="section-lead">A decade of shipping backend systems for fintech, telecom, government, and enterprise clients.</p>
@@ -1010,7 +1134,7 @@
   <section class="section reveal" id="projects" aria-labelledby="projects-heading">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker-bar"><span class="kicker">// 05. production_builds &amp; repositories</span><span class="kicker-meta">[status: deployed]</span></div>
+        <div class="kicker-bar"><span class="kicker">// 06. production_builds &amp; repositories</span><span class="kicker-meta">[status: deployed]</span></div>
         <div class="eyebrow">Portfolio</div>
         <h2 class="section-title" id="projects-heading">Featured Projects</h2>
         <p class="section-lead">Real-world systems built to solve practical problems — in payments, lending, logistics, and compliance.</p>
@@ -1087,7 +1211,7 @@
   <section class="section reveal" id="credentials" aria-labelledby="credentials-heading">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker-bar"><span class="kicker">// 06. education &amp; credentials</span><span class="kicker-meta">[verified]</span></div>
+        <div class="kicker-bar"><span class="kicker">// 07. education &amp; credentials</span><span class="kicker-meta">[verified]</span></div>
         <div class="eyebrow">Foundations</div>
         <h2 class="section-title" id="credentials-heading">Education &amp; Certifications</h2>
       </div>
@@ -1115,7 +1239,7 @@
   <section class="section reveal" id="cv" aria-labelledby="cv-heading">
     <div class="wrap">
       <div class="section-head">
-        <div class="kicker">// 07. curriculum_vitae.pdf</div>
+        <div class="kicker">// 08. curriculum_vitae.pdf</div>
         <div class="eyebrow">Résumé</div>
         <h2 class="section-title" id="cv-heading">Curriculum Vitae</h2>
       </div>
@@ -1137,7 +1261,7 @@
   <section class="section reveal" id="contact" aria-labelledby="cta-heading">
     <div class="wrap">
       <div class="cta">
-        <span class="kicker">// 08. let's_build_something</span>
+        <span class="kicker">// 09. let's_build_something</span>
         <h2 id="cta-heading">Have a backend challenge<br>worth solving?</h2>
         <p>I'm open to conversations about software architecture, fintech platforms, and engineering leadership. Tell me what you're building.</p>
         <div class="btn-group">
@@ -1269,6 +1393,158 @@
   var track = $('#marquee-track');
   track.appendChild(track.firstElementChild.cloneNode(true));
 
+
+  /* ---------- Architecture playground ---------- */
+  var playground = (function () {
+    var stage = $('#arch-stage'), svg = $('#arch-wires'), logEl = $('#arch-log');
+    var NS = 'http://www.w3.org/2000/svg';
+    var nodes = {};
+    $$('.node', stage).forEach(function (n) { nodes[n.getAttribute('data-node')] = n; });
+    var EDGES = [['mobile', 'gateway'], ['web', 'gateway'], ['partner', 'gateway'], ['gateway', 'keycloak'],
+      ['gateway', 'payments'], ['gateway', 'lending'], ['gateway', 'kyc'],
+      ['payments', 'kafka'], ['lending', 'kafka'], ['kyc', 'kafka'],
+      ['kafka', 'postgres'], ['kafka', 'redis'], ['kafka', 'notify'], ['kafka', 'analytics']];
+    var paths = {};
+    EDGES.forEach(function (e) {
+      var p = document.createElementNS(NS, 'path'); svg.appendChild(p); paths[e[0] + '>' + e[1]] = p;
+    });
+
+    /* Wires are drawn from the boxes' real positions, so the same code serves the
+       left-to-right desktop layout and the top-to-bottom phone layout. */
+    function layout() {
+      var s = stage.getBoundingClientRect();
+      if (!s.width) return;
+      svg.setAttribute('viewBox', '0 0 ' + s.width + ' ' + s.height);
+      EDGES.forEach(function (e) {
+        var a = nodes[e[0]].getBoundingClientRect(), b = nodes[e[1]].getBoundingClientRect();
+        var x1, y1, x2, y2, d;
+        if (b.left - a.right > 6) {            // target is to the right
+          x1 = a.right - s.left; y1 = a.top + a.height / 2 - s.top; x2 = b.left - s.left; y2 = b.top + b.height / 2 - s.top;
+          var mx = (x1 + x2) / 2; d = 'M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2;
+        } else {                               // target is below
+          x1 = a.left + a.width / 2 - s.left; y1 = a.bottom - s.top; x2 = b.left + b.width / 2 - s.left; y2 = b.top - s.top;
+          var my = (y1 + y2) / 2; d = 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + my + ' ' + x2 + ',' + my + ' ' + x2 + ',' + y2;
+        }
+        paths[e[0] + '>' + e[1]].setAttribute('d', d);
+      });
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(stage);
+
+    function hit(name) {
+      var n = nodes[name]; n.classList.add('hit');
+      setTimeout(function () { n.classList.remove('hit'); }, 260);
+    }
+    /* Move one packet along the from>to wire (backwards when `back` is set); resolves when it arrives. */
+    function hop(from, to, color, back) {
+      return new Promise(function (resolve) {
+        var path = paths[from + '>' + to], dest = back ? from : to;
+        var len = path.getTotalLength ? path.getTotalLength() : 0;
+        if (reduce || !len) { setTimeout(function () { hit(dest); resolve(); }, 120); return; }
+        var c = document.createElementNS(NS, 'circle');
+        c.setAttribute('r', 5); c.setAttribute('fill', color); c.style.color = color; svg.appendChild(c);
+        var dur = 300 + len * 0.9, t0 = performance.now();
+        (function step(now) {
+          var t = Math.min(1, (now - t0) / dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          var pt = path.getPointAtLength((back ? 1 - e : e) * len);
+          c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+          if (t < 1) requestAnimationFrame(step);
+          else { svg.removeChild(c); hit(dest); resolve(); }
+        })(t0);
+      });
+    }
+
+    var lines = [];
+    function log(text, cls) {
+      var d = new Date(), ts = [d.getHours(), d.getMinutes(), d.getSeconds()].map(function (n) { return (n < 10 ? '0' : '') + n; }).join(':');
+      lines.push([ts + '  ' + text, cls]); if (lines.length > 6) lines.shift();
+      logEl.textContent = '';
+      lines.forEach(function (l) { var el = document.createElement('div'); if (l[1]) el.className = l[1]; el.textContent = l[0]; logEl.appendChild(el); });
+    }
+
+    var stats = { req: 0, evt: 0, lat: 0, done: 0 };
+    function paintStats() {
+      $('#st-req').textContent = stats.req; $('#st-evt').textContent = stats.evt;
+      $('#st-lat').textContent = stats.done ? Math.round(stats.lat / stats.done) + 'ms' : '–';
+    }
+    function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+    var FLOWS = {
+      payment: { color: '#3d7eff', clients: ['mobile', 'web'], svc: 'payments', call: 'POST /v1/payments/transfer', topic: 'payment.completed',
+        sinks: ['postgres', 'notify', 'analytics'], done: 'ledger committed · receipt sent' },
+      loan: { color: '#d9a441', clients: ['web', 'partner'], svc: 'lending', call: 'POST /v1/financing/applications', topic: 'financing.approved',
+        sinks: ['postgres', 'redis', 'notify'], done: 'decision stored · limits cached' },
+      kyc: { color: '#22a06b', clients: ['mobile'], svc: 'kyc', call: 'POST /v1/customers/verify', topic: 'customer.verified',
+        sinks: ['postgres', 'analytics'], done: 'profile verified · onboarding complete' }
+    };
+    function run(type, quiet) {
+      var f = FLOWS[type], id = Math.random().toString(16).slice(2, 6), ms = 38 + Math.floor(Math.random() * 90);
+      stats.req++; paintStats();
+      return hop(pick(f.clients), 'gateway', f.color)
+        .then(function () { if (!quiet) log(f.call + '  #' + id, 'tk-k'); return hop('gateway', 'keycloak', f.color); })
+        .then(function () { return hop('gateway', 'keycloak', f.color, true); })
+        .then(function () { if (!quiet) log('token valid · routed to ' + f.svc); return hop('gateway', f.svc, f.color); })
+        .then(function () { return hop(f.svc, 'kafka', f.color); })
+        .then(function () {
+          stats.evt += f.sinks.length; paintStats();
+          if (!quiet) log('published ' + f.topic + ' → ' + f.sinks.length + ' consumers', 'tk-s');
+          return Promise.all(f.sinks.map(function (s) { return hop('kafka', s, f.color); }));
+        })
+        .then(function () { stats.done++; stats.lat += ms; paintStats(); if (!quiet) log('202 ' + f.done + ' · ' + ms + 'ms', 'tk-n'); });
+    }
+    var bursting = false;
+    function burst() {
+      if (bursting) return; bursting = true;
+      log('load test: 25 concurrent requests', 'tk-p');
+      var jobs = [], types = ['payment', 'payment', 'loan', 'kyc'];
+      for (var i = 0; i < 25; i++) (function (i) {
+        jobs.push(new Promise(function (res) { setTimeout(function () { run(pick(types), true).then(res); }, i * 70); }));
+      })(i);
+      Promise.all(jobs).then(function () { bursting = false; log('load test complete · 25/25 ok · 0 errors', 'tk-n'); });
+    }
+
+    $$('[data-flow]').forEach(function (b) { b.addEventListener('click', function () { run(b.getAttribute('data-flow')); }); });
+    $('#arch-burst').addEventListener('click', burst);
+
+    /* Gentle background traffic, only while the section is on screen */
+    var auto = !reduce, visible = false, autoBtn = $('#arch-auto');
+    function paintAuto() {
+      autoBtn.setAttribute('aria-pressed', String(auto));
+      autoBtn.firstElementChild.className = 'fa-solid ' + (auto ? 'fa-pause' : 'fa-play');
+      autoBtn.lastElementChild.textContent = auto ? 'Pause traffic' : 'Auto traffic';
+    }
+    paintAuto();
+    autoBtn.addEventListener('click', function () { auto = !auto; paintAuto(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { threshold: 0.25 }).observe(stage);
+    setInterval(function () { if (auto && visible && !document.hidden && !bursting) run(pick(['payment', 'payment', 'loan', 'kyc'])); }, 2400);
+
+    /* Component details, taken from real work */
+    var INFO = {
+      mobile: ['client', 'Mobile apps', 'Backends for consumer mobile apps at Paga, plus cross-platform push delivery with Firebase Cloud Messaging and per-device token management at Projetsolaire.'],
+      web: ['client', 'Web apps — React & Vue.js', 'Hands-on front-end delivery: React for Kifiya’s financing platform and Projetsolaire, Vue.js for Inpart’s ETL tool and Ethio Build Connect.'],
+      partner: ['client', 'Partner banks', 'Multi-tenant core banking integrations with ZamZam Bank, Wegagen Bank, and Cooperative Bank of Oromia for account, disbursement, and repayment operations.'],
+      gateway: ['edge', 'API Gateway & REST APIs', 'RESTful API design and versioning — including the high-performance registration, identity-verification, and KYC APIs behind Paga’s consumer app.'],
+      keycloak: ['identity', 'Keycloak — OAuth2 / OIDC', 'Introducing Keycloak at Kifiya as the central authorization server: authentication, token issuance, and role-based access control across microservices.'],
+      payments: ['service', 'Payments', 'The Recurring Payment Engine at Paga — scheduled transfers, inter-bank transfers, merchant payments, and airtime — plus NIBSS NIP instant-payment rails.'],
+      lending: ['service', 'Lending & financing', 'Core services automating credit and lending decisions at Kifiya, including a Sharia-compliant marketplace with profit-sharing and murabaha-style structures.'],
+      kyc: ['service', 'KYC & onboarding', 'Smile ID biometric identity verification integrated at Paga to streamline user onboarding end to end.'],
+      kafka: ['event bus', 'Apache Kafka', 'At Paga, a Kafka streaming pipeline moved high-volume activity feeds and transaction history off the main transaction path, cutting load on core services.'],
+      postgres: ['data', 'PostgreSQL', 'Primary relational store across my platforms, versioned with Flyway — alongside TimescaleDB, SQL Server, MySQL, and MongoDB where they fit.'],
+      redis: ['cache', 'Redis & Infinispan', 'Distributed caching to keep hot reads off the database and services responsive under load.'],
+      notify: ['consumer', 'Notifications', 'Push via Firebase Cloud Messaging, SMS alerts through Ethio Telecom short codes, and emailed monthly account statements at Paga.'],
+      analytics: ['consumer', 'Analytics & reporting', 'Automated account statements at Paga and position-history and trip analytics for the 2,000+ vehicle GPS tracking platform.']
+    };
+    Object.keys(nodes).forEach(function (k) {
+      nodes[k].addEventListener('click', function () {
+        Object.keys(nodes).forEach(function (j) { nodes[j].classList.toggle('sel', j === k); });
+        $('#arch-info-k').textContent = '// ' + INFO[k][0]; $('#arch-info-t').textContent = INFO[k][1]; $('#arch-info-d').textContent = INFO[k][2];
+      });
+    });
+    return { run: run, burst: burst };
+  })();
+
   /* Typed role */
   var typed = $('#typed');
   var roles = ['Software Architecture & Fintech', 'Java & Spring Boot Microservices', 'Event-Driven Systems with Kafka', 'Payments Infrastructure', 'Engineering Leadership'];
@@ -1309,7 +1585,7 @@
 
   /* Mini terminal */
   var termOut = $('#term-out'), termIn = $('#term-in');
-  var sectionIds = ['about', 'expertise', 'stack', 'experience', 'projects', 'credentials', 'cv', 'contact'];
+  var sectionIds = ['about', 'expertise', 'playground', 'stack', 'experience', 'projects', 'credentials', 'cv', 'contact'];
   function print(text, cls) {
     var s = document.createElement('span'); if (cls) s.className = cls;
     s.textContent = text + '\n'; termOut.appendChild(s);
@@ -1333,6 +1609,8 @@
       row('social    ', 'GitHub, LinkedIn, Upwork');
       row('cv        ', 'open my CV (PDF)');
       row('goto <id> ', sectionIds.join(' | '));
+      row('pay       ', 'send a payment through the playground');
+      row('loadtest  ', 'fire 25 requests at the playground');
       row('theme     ', 'toggle light / dark');
       row('date      ', 'current date and time');
       row('clear     ', 'clear the screen');
@@ -1406,6 +1684,8 @@
       row('upwork  ', LINKS.upwork);
     },
     cv: function () { print('Opening CV…'); open(LINKS.cv); },
+    loadtest: function () { print('Firing 25 concurrent requests at the playground…'); go('playground'); setTimeout(playground.burst, 700); },
+    pay: function () { print('Sending a payment through the playground…'); go('playground'); setTimeout(function () { playground.run('payment'); }, 700); },
     theme: function () { toggleTheme(); print('Theme: ' + document.documentElement.getAttribute('data-theme')); },
     date: function () { print(new Date().toString()); },
     clear: function () { termOut.textContent = ''; }
@@ -1432,6 +1712,8 @@
   var actions = [
     ['About', 'fa-user', 'section', function () { go('about'); }],
     ['Expertise', 'fa-diagram-project', 'section', function () { go('expertise'); }],
+    ['Architecture playground', 'fa-shuffle', 'section', function () { go('playground'); }],
+    ['Run load test ×25', 'fa-bolt', 'action', function () { go('playground'); setTimeout(playground.burst, 700); }],
     ['Tech stack', 'fa-layer-group', 'section', function () { go('stack'); }],
     ['Work experience', 'fa-briefcase', 'section', function () { go('experience'); }],
     ['Projects', 'fa-folder-open', 'section', function () { go('projects'); }],

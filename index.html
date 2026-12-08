@@ -354,6 +354,7 @@
     .ide-body { padding: 20px 22px; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.75; min-height: 372px; overflow-x: auto; color: var(--text-soft); }
     .ide-body pre { margin: 0; font: inherit; white-space: pre; }
     .ide-body[hidden] { display: none; }
+    #pane-term { max-height: 460px; overflow-y: auto; overflow-wrap: anywhere; }
     .tk-k { color: #7aa7ff; } .tk-s { color: var(--sand-light); } .tk-c { color: var(--muted-2); } .tk-n { color: #9db8f5; } .tk-p { color: var(--primary); }
     .ide-status { display: flex; justify-content: space-between; padding: 8px 14px; font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted-2); background: var(--code-header); border-top: 1px solid var(--border); }
     .ide-status span { display: inline-flex; align-items: center; gap: 7px; }
@@ -1301,17 +1302,102 @@
     var s = document.createElement('span'); if (cls) s.className = cls;
     s.textContent = text + '\n'; termOut.appendChild(s);
   }
+  /* A labelled line: coloured label, then its value */
+  function row(label, text) {
+    var l = document.createElement('span'); l.className = 'tk-k'; l.textContent = label;
+    termOut.appendChild(l); print(' ' + text);
+  }
+  function head(text) { print(text, 'tk-s'); }
   var cmds = {
-    help: function () { print('whoami · skills · experience · contact · social · cv\ngoto <section> · date · clear'); },
-    whoami: function () { print('Habtamu Worku Gebreselassie — Lead Software Engineer\nSoftware architecture & fintech · Addis Ababa, Ethiopia'); },
-    skills: function () { print('Java · Spring Boot · Kotlin · Kafka · RabbitMQ · PostgreSQL · Redis\nKeycloak · Docker · Kubernetes · AWS · Azure · React · Vue.js'); },
-    experience: function () { print('2026–now  Lead Software Engineer, Kifiya\n2025–2026 Senior Software Engineer, Kifiya\n2023–2025 Software Engineer III, Paga\n2019–2022 Full-Stack Developer, Gize Trading'); },
-    contact: function () { print(EMAIL); },
-    social: function () { print('github   ' + LINKS.github + '\nlinkedin ' + LINKS.linkedin + '\nupwork   ' + LINKS.upwork); },
+    help: function () {
+      head('Available commands');
+      row('about     ', 'who I am, in short');
+      row('whoami    ', 'name, role, location');
+      row('skills    ', 'full technical skill set');
+      row('experience', 'career timeline');
+      row('projects  ', 'selected work');
+      row('education ', 'degree, certifications, languages');
+      row('contact   ', 'email addresses');
+      row('social    ', 'GitHub, LinkedIn, Upwork');
+      row('cv        ', 'open my CV (PDF)');
+      row('goto <id> ', sectionIds.join(' | '));
+      row('theme     ', 'toggle light / dark');
+      row('date      ', 'current date and time');
+      row('clear     ', 'clear the screen');
+    },
+    about: function () {
+      print('Lead Software Engineer with 10+ years designing, building, and operating secure, high-throughput backend systems across fintech, telecom, government, and enterprise.');
+      print('Specialist in Java/Spring Boot microservices, event-driven architecture, and payments infrastructure serving millions of users across African and European markets.');
+      print('Currently leading backend engineering at Kifiya Financial Technology.');
+    },
+    whoami: function () {
+      row('name    ', 'Habtamu Worku Gebreselassie');
+      row('role    ', 'Lead Software Engineer @ Kifiya Financial Technology');
+      row('focus   ', 'Software architecture & fintech');
+      row('location', 'Addis Ababa, Ethiopia');
+      row('upwork  ', 'Top Rated');
+    },
+    skills: function () {
+      head('Languages & frameworks');
+      print('Java (Spring Boot, Spring Security, Spring Framework, Spring RMI, Thymeleaf) · Kotlin · Python (FastAPI) · Groovy/Grails · PHP · C# · C/C++ · JavaScript (React, Vue.js 3, Pinia, Vite) · Tailwind CSS · HTML · CSS');
+      head('Backend & data');
+      print('REST API design & versioning · PostgreSQL · TimescaleDB · SQL Server · MySQL · MongoDB · Redis · Flyway · Kafka · RabbitMQ · OpenFeign · Infinispan');
+      head('Architecture & design');
+      print('Microservices · Event-driven architecture · Distributed systems · Domain-driven design · GoF design patterns · High availability');
+      head('DevOps & cloud');
+      print('AWS · Azure · Docker · Kubernetes · Jenkins CI/CD · JFrog Artifactory · Git · Ansible · Puppet · Chef · Linux · Tomcat/Jetty/NGINX');
+      head('Security');
+      print('OWASP Top 10 · SAST/DAST & dependency scanning · Secure code review · Keycloak (OAuth2/OIDC) · JWT · Firewalls · IDS/IPS');
+      head('AI & emerging tech');
+      print('Agentic AI workflow design · Applied machine learning & neural-network fundamentals · Intelligent financing systems');
+      head('Leadership & delivery');
+      print('Team leadership & mentoring · Agile · Project management · Stakeholder communication');
+    },
+    experience: function () {
+      row('Apr 2026 – now ', 'Lead Software Engineer — Kifiya Financial Technology');
+      row('2025 – Apr 2026', 'Senior Software Engineer — Kifiya Financial Technology');
+      row('Jan – Jul 2026 ', 'Full-Stack Developer (contract, remote) — Inpart');
+      row('2025           ', 'Software Engineer (remote) — Projetsolaire');
+      row('2023 – 2025    ', 'Software Engineer III — Paga Fintech');
+      row('2019 – 2022    ', 'Computer Engineer & Full-Stack Developer — Gize Trading');
+      row('2017 – 2021    ', 'System & Technical Engineer — Amare Software');
+      row('2016 – 2021    ', 'Technical Head — Meftehe Engineering');
+      row('2014 – 2015    ', 'Software Developer — Apposit');
+      print('Details: goto experience', 'tk-c');
+    },
+    projects: function () {
+      row('Ethio Build Connect   ', 'real-estate & construction marketplace — Java 21, Spring Boot 3, Vue 3 · ethiobuildconnect.et');
+      row('Recurring Payment Engine', 'scheduled transfers & payments at Paga — Spring Boot microservices');
+      row('Kafka Activity Pipeline', 'high-volume activity feeds off the transaction path — Paga');
+      row('Core Banking Integrations', 'ZamZam, Wegagen, Cooperative Bank of Oromia — Kifiya');
+      row('GPS Fleet Tracking    ', '2,000+ motorbikes in real time — Netty, Jetty');
+      row('ETL Pipeline Platform ', 'Spring Boot + Vue.js — Inpart');
+      row('Solar Compliance Docs ', 'regulatory document generation — Projetsolaire');
+      print('Details: goto projects', 'tk-c');
+    },
+    education: function () {
+      row('degree', 'B.Sc. Computer Science and Engineering (Hardware Engineering major)');
+      row('school', 'Bahir Dar University, Institute of Technology · 2008 – 2012 · CGPA 3.37');
+      row('certs ', 'NokiaEDU — License 0, SRAN Installer License 1, SRAN BTS Practical I&C');
+      row('      ', 'ZTE University — Level-C SDH & DWDM; Team Building & Effective Presentation');
+      row('langs ', 'English (excellent) · Amharic (native)');
+    },
+    contact: function () {
+      row('email   ', EMAIL);
+      row('email   ', 'habtamu.worku.gselassie@gmail.com');
+      row('location', 'Addis Ababa, Ethiopia');
+    },
+    social: function () {
+      row('github  ', LINKS.github);
+      row('linkedin', LINKS.linkedin);
+      row('upwork  ', LINKS.upwork);
+    },
     cv: function () { print('Opening CV…'); open(LINKS.cv); },
+    theme: function () { toggleTheme(); print('Theme: ' + document.documentElement.getAttribute('data-theme')); },
     date: function () { print(new Date().toString()); },
     clear: function () { termOut.textContent = ''; }
   };
+  var aliases = { stack: 'skills', tech: 'skills', work: 'experience', jobs: 'experience', email: 'contact', links: 'social', resume: 'cv', cls: 'clear', '?': 'help', ls: 'help' };
   termIn.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter') return;
     var raw = termIn.value.trim(); termIn.value = '';
@@ -1321,7 +1407,8 @@
     if (parts[0] === 'goto') {
       if (sectionIds.indexOf(parts[1]) > -1) { print('→ ' + parts[1]); go(parts[1]); }
       else print('usage: goto <' + sectionIds.join('|') + '>', 'tk-c');
-    } else if (Object.prototype.hasOwnProperty.call(cmds, parts[0])) cmds[parts[0]]();
+    } else if (Object.prototype.hasOwnProperty.call(aliases, parts[0])) cmds[aliases[parts[0]]]();
+    else if (Object.prototype.hasOwnProperty.call(cmds, parts[0])) cmds[parts[0]]();
     else print('command not found: ' + parts[0] + ' — try "help"', 'tk-c');
     var pane = $('#pane-term'); pane.scrollTop = pane.scrollHeight;
   });

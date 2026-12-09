@@ -510,6 +510,7 @@
     footer { border-top: 1px solid var(--border); padding: 32px 0 44px; margin-top: 40px; }
     .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--muted-2); font-size: 0.84rem; }
     .foot .mono { font-size: 0.72rem; }
+    .views i { font-size: 0.78em; color: var(--primary); }
     .foot-links { display: flex; gap: 20px; } .foot-links a { color: var(--muted); } .foot-links a:hover { color: var(--primary-hover); }
 
     #top {
@@ -1284,7 +1285,7 @@
 
 <footer>
   <div class="wrap foot">
-    <span>© <span id="year">2026</span> Habtamu Worku Gebreselassie</span>
+    <span>© <span id="year">2026</span> Habtamu Worku Gebreselassie<span class="views" id="views" hidden> · <i class="fa-solid fa-eye" aria-hidden="true"></i> <span id="views-n"></span> views</span></span>
     <span class="mono">// built with HTML, CSS &amp; vanilla JS · press ⌘K</span>
     <div class="foot-links">
       <a href="https://github.com/habtamuworkugselassie" target="_blank" rel="noopener">GitHub</a>
@@ -1320,6 +1321,18 @@
   };
 
   $('#year').textContent = new Date().getFullYear();
+
+  /* Public view count from GoatCounter; stays hidden if it can't be loaded */
+  if (window.fetch) {
+    fetch('https://habtamuwgs.goatcounter.com/counter/TOTAL.json')
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (d) {
+        if (!d || !d.count) return;
+        $('#views-n').textContent = d.count;
+        $('#views').hidden = false;
+      })
+      .catch(function () {});
+  }
 
   /* Toast */
   var toastEl = $('#toast'), toastT;

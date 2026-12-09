@@ -1410,7 +1410,8 @@
 
 
   /* ---------- Architecture playground ---------- */
-  var playground = (function () {
+  var playground = { run: function () {}, burst: function () {} };
+  try { playground = (function () {
     var stage = $('#arch-stage'), svg = $('#arch-wires'), logEl = $('#arch-log');
     var NS = 'http://www.w3.org/2000/svg';
     var nodes = {};
@@ -1458,7 +1459,7 @@
       return new Promise(function (resolve) {
         var path = paths[from + '>' + to], dest = back ? from : to;
         var len = path.getTotalLength ? path.getTotalLength() : 0;
-        if (reduce || !len) { setTimeout(function () { hit(dest); resolve(); }, 120); return; }
+        if (!len) { setTimeout(function () { hit(dest); resolve(); }, 120); return; }
         var c = document.createElementNS(NS, 'circle');
         c.setAttribute('r', 5); c.setAttribute('fill', color); c.style.color = color; svg.appendChild(c);
         var dur = 300 + len * 0.9, t0 = performance.now();
@@ -1524,7 +1525,7 @@
     $('#arch-burst').addEventListener('click', burst);
 
     /* Gentle background traffic, only while the section is on screen */
-    var auto = !reduce, visible = false, autoBtn = $('#arch-auto');
+    var auto = true, visible = false, autoBtn = $('#arch-auto');
     function paintAuto() {
       autoBtn.setAttribute('aria-pressed', String(auto));
       autoBtn.firstElementChild.className = 'fa-solid ' + (auto ? 'fa-pause' : 'fa-play');
@@ -1558,12 +1559,13 @@
       });
     });
     return { run: run, burst: burst };
-  })();
+  })(); } catch (e) { if (window.console) console.error(e); }
 
   /* Typed role */
   var typed = $('#typed');
   var roles = ['Software Architecture & Fintech', 'Java & Spring Boot Microservices', 'Event-Driven Systems with Kafka', 'Payments Infrastructure', 'Engineering Leadership'];
-  if (!reduce) {
+  /* Runs even with reduced motion: it changes text in place rather than moving anything */
+  {
     // start past the end so the first role sits for a moment before it is deleted
     var ri = 0, ci = roles[0].length + 60, del = true;
     (function tick() {

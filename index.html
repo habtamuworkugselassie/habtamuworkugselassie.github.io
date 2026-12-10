@@ -454,6 +454,9 @@
     .tl-list li { position: relative; padding-left: 20px; color: var(--muted); font-weight: 300; font-size: 0.95rem; }
     .tl-list li::before { content: ''; position: absolute; left: 3px; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted-2); }
     .tl-card .tags { margin-top: 20px; }
+    .award { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--primary-border); background: var(--tint); color: var(--text-soft); font-size: 0.93rem; }
+    .award i { color: var(--primary-hover); margin-top: 4px; }
+    .award b { color: var(--text); font-weight: 600; }
     details.more { margin-top: 12px; }
     details.more summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.76rem; color: var(--primary-hover); list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 4px 0; }
     details.more summary::-webkit-details-marker { display: none; }
@@ -973,8 +976,12 @@
               <li>Driving the introduction of a central authorization server (Keycloak) to centralize authentication, token issuance, and role-based access control across microservices.</li>
               <li>Leading core banking system integrations on a multi-tenant architecture with ZamZam Bank, Wegagen Bank, and Cooperative Bank of Oromia.</li>
             </ul>
+            <p class="award"><i class="fa-solid fa-award" aria-hidden="true"></i><span><b>Trust by Design award — nominee.</b> Nominated by Kifiya's CTO for careful, honest engineering that banks and colleagues can rely on.</span></p>
             <details class="more"><summary>more highlights</summary>
               <ul class="tl-list">
+                <li>Shipped the National ID (Fayda) KYC integration behind per-bank switches that stay off until each bank is ready — and, while documenting it, reported security weaknesses in existing flows together with proposed fixes.</li>
+                <li>Wrote the production deployment plan for the Cooperative Bank of Oromia go-live — 55 prerequisites and a 93-item change-impact register — and traced security-test findings through the logs, marking as inferred whatever the logs could not show.</li>
+                <li>Authored the Device Financing rollout runbook for ZamZam Bank: every service ships with the feature off for all banks, ZamZam is switched on step by step, and the rollback is documented.</li>
                 <li>Standardizing inter-service contracts with OpenFeign declarative clients to reduce integration errors.</li>
                 <li>Established JFrog Artifactory as the central artifact repository and automated provisioning and deployment with Ansible.</li>
                 <li>Designed an agentic AI workflow for the engineering team — code generation, review support, and documentation — improving delivery speed and consistency.</li>
@@ -1228,10 +1235,11 @@
           <p><b style="color:var(--text-soft);font-weight:600">Thesis:</b> “Context-Based Point-of-Interest Recommendation for a Tourism Application for Bahir Dar City.”</p>
         </article>
         <article class="card cred">
-          <span class="kicker">Certifications &amp; languages</span>
+          <span class="kicker">Certifications, recognition &amp; languages</span>
           <ul class="cred-list">
             <li><i class="fa-solid fa-certificate"></i><div><b>NokiaEDU</b><span>License 0 (Subcon Enablement) · SRAN Installer License 1 · SRAN BTS Practical I&amp;C</span></div></li>
             <li><i class="fa-solid fa-certificate"></i><div><b>ZTE University</b><span>Level-C SDH &amp; DWDM · Team Building &amp; Effective Presentation</span></div></li>
+            <li><i class="fa-solid fa-award"></i><div><b>Trust by Design award — nominee</b><span>Kifiya Financial Technology · nominated by the CTO, Dec 2026</span></div></li>
             <li><i class="fa-solid fa-language"></i><div><b>Languages</b><span>English — excellent · Amharic — native</span></div></li>
           </ul>
         </article>
@@ -1545,7 +1553,7 @@
       keycloak: ['identity', 'Keycloak — OAuth2 / OIDC', 'Introducing Keycloak at Kifiya as the central authorization server: authentication, token issuance, and role-based access control across microservices.'],
       payments: ['service', 'Payments', 'The Recurring Payment Engine at Paga — scheduled transfers, inter-bank transfers, merchant payments, and airtime — plus NIBSS NIP instant-payment rails.'],
       lending: ['service', 'Lending & financing', 'Core services automating credit and lending decisions at Kifiya, including a Sharia-compliant marketplace with profit-sharing and murabaha-style structures.'],
-      kyc: ['service', 'KYC & onboarding', 'Smile ID biometric identity verification integrated at Paga to streamline user onboarding end to end.'],
+      kyc: ['service', 'KYC & onboarding', 'Smile ID biometric identity verification at Paga, and the National ID (Fayda) KYC integration at Kifiya — rolled out bank by bank behind feature switches.'],
       kafka: ['event bus', 'Apache Kafka', 'At Paga, a Kafka streaming pipeline moved high-volume activity feeds and transaction history off the main transaction path, cutting load on core services.'],
       postgres: ['data', 'PostgreSQL', 'Primary relational store across my platforms, versioned with Flyway — alongside TimescaleDB, SQL Server, MySQL, and MongoDB where they fit.'],
       redis: ['cache', 'Redis & Infinispan', 'Distributed caching to keep hot reads off the database and services responsive under load.'],
@@ -1688,6 +1696,7 @@
       row('school', 'Bahir Dar University, Institute of Technology · 2008 – 2012 · CGPA 3.37');
       row('certs ', 'NokiaEDU — License 0, SRAN Installer License 1, SRAN BTS Practical I&C');
       row('      ', 'ZTE University — Level-C SDH & DWDM; Team Building & Effective Presentation');
+      row('award ', 'Trust by Design award nominee — Kifiya, nominated by the CTO (Dec 2026)');
       row('langs ', 'English (excellent) · Amharic (native)');
     },
     contact: function () {
